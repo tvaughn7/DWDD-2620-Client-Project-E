@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./src/output.css" rel="stylesheet">
+    <title>Products - Streetform</title>
+</head>
+<body class="bg-brand-off-white">
+    <!-- Header -->
+    <header class="bg-brand-dark text-brand-off-white py-6 px-8 relative">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Logo and Company Name -->
+                <div class="flex items-center gap-4">
+                    <img src="./images/Asset 1.svg" alt="Streetform Logo" class="h-16 w-16">
+                    <h1 class="text-4xl font-bold tracking-wide">STREETFORM</h1>
+                </div>
+                
+                <!-- Navigation (Desktop) -->
+                <nav class="hidden md:block">
+                    <ul class="flex gap-8 text-lg">
+                        <li><a href="index.html" class="navLink">Home</a></li>
+                        <li><a href="products.html" class="navLink active">Products</a></li>
+                        <li><a href="order.html" class="navLink">Order</a></li>
+                        <li><a href="profile.html" class="navLink">Profile</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hamburger Button (Mobile) - Below Header -->
+    <button id="hamburger" class="md:hidden absolute top-28 right-4 z-50 flex flex-col gap-1.5 w-10 h-10 justify-center items-center bg-brand-lavender shadow-lg" aria-label="Toggle menu">
+        <span class="block w-6 h-0.5 bg-brand-off-white transition-all"></span>
+        <span class="block w-6 h-0.5 bg-brand-off-white transition-all"></span>
+        <span class="block w-6 h-0.5 bg-brand-off-white transition-all"></span>
+    </button>
+    
+    <!-- Navigation (Mobile) - Slide from Right -->
+    <nav id="mainNav" class="fixed top-0 right-0 h-full w-64 bg-brand-lavender transform translate-x-full transition-transform duration-300 ease-in-out z-40 md:hidden">
+        <ul class="flex flex-col gap-4 text-lg p-8 pt-32">
+            <li><a href="index.html" class="navLink">Home</a></li>
+            <li><a href="products.html" class="navLink active">Products</a></li>
+            <li><a href="order.html" class="navLink">Order</a></li>
+            <li><a href="profile.html" class="navLink">Profile</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        <!-- Products Section -->
+        <section class="py-16 px-4">
+            <div class="container mx-auto max-w-7xl">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-brand-dark mb-4">Our Products & Services</h2>
+                <p class="text-center text-gray-700 text-lg mb-12 max-w-3xl mx-auto">
+                    From custom board builds to expert lessons, we offer everything you need to elevate your skating experience. 
+                    Explore our premium products and services designed for riders of all levels.
+                </p>
+                
+                <!-- Products Container - Responsive Grid -->
+                <div id="products-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Product cards will be dynamically inserted here by products.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dialog/Modal -->
+        <dialog id="productDialog" class="backdrop:backdrop-blur-md backdrop:bg-black/30 rounded-2xl shadow-2xl p-0 max-w-3xl w-[90%] max-h-[90vh] overflow-hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div class="bg-white rounded-2xl overflow-hidden h-full flex flex-col">
+                <!-- Dialog Header -->
+                <div class="relative shrink-0">
+                    <img id="dialogImage" src="" alt="" class="w-full h-48 md:h-80 object-cover">
+                    <button id="closeDialog" class="absolute top-4 right-4 bg-white hover:bg-gray-200 text-gray-800 rounded-full w-12 h-12 flex items-center justify-center shadow-lg transition-colors duration-300 text-3xl font-bold leading-none">
+                        ×
+                    </button>
+                </div>
+                
+                <!-- Dialog Content -->
+                <div class="p-6 md:p-8 overflow-y-auto grow">
+                    <h3 id="dialogTitle" class="text-2xl md:text-3xl font-bold text-brand-dark mb-3 md:mb-4"></h3>
+                    <p id="dialogDescription" class="text-gray-700 text-base md:text-lg leading-relaxed mb-6"></p>
+                    
+                    <!-- Dialog Actions -->
+                    <div class="flex gap-4 justify-end">
+                        <button id="closeDialogBtn" class="px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-lg transition-colors duration-300">
+                            Close
+                        </button>
+                        <a href="order.html" class="px-6 py-3 bg-brand-lavender hover:bg-brand-light-blue text-white font-bold rounded-lg transition-colors duration-300">
+                            Place Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </dialog>
+    </main>
+    
+    <!-- Footer -->
+    <footer></footer>
+    
+    <script src="./js/scripts.js"></script>
+    <script type="module">
+        import { buildFooter } from './modules/footer.mjs';
+        buildFooter();
+    </script>
+    <script type="module" src="./js/products.js"></script>
+</body>
+</html>

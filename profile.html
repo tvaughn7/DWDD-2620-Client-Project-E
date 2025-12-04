@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./src/output.css" rel="stylesheet">
+    <title>Profile - Streetform</title>
+</head>
+<body class="bg-brand-off-white">
+    <!-- Header -->
+    <header class="bg-brand-dark text-brand-off-white py-6 px-8 relative">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Logo and Company Name -->
+                <div class="flex items-center gap-4">
+                    <img src="./images/Asset 1.svg" alt="Streetform Logo" class="h-16 w-16">
+                    <h1 class="text-4xl font-bold tracking-wide">STREETFORM</h1>
+                </div>
+                
+                <!-- Navigation (Desktop) -->
+                <nav class="hidden md:block">
+                    <ul class="flex gap-8 text-lg">
+                        <li><a href="index.html" class="navLink">Home</a></li>
+                        <li><a href="products.html" class="navLink">Products</a></li>
+                        <li><a href="order.html" class="navLink">Order</a></li>
+                        <li><a href="profile.html" class="navLink active">Profile</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hamburger Button (Mobile) - Below Header -->
+    <button id="hamburger" class="md:hidden absolute top-28 right-4 z-50 flex flex-col gap-1.5 w-10 h-10 justify-center items-center bg-brand-lavender shadow-lg" aria-label="Toggle menu">
+        <span class="block w-6 h-0.5 bg-brand-off-white transition-all"></span>
+        <span class="block w-6 h-0.5 bg-brand-off-white transition-all"></span>
+        <span class="block w-6 h-0.5 bg-brand-off-white transition-all"></span>
+    </button>
+    
+    <!-- Navigation (Mobile) - Slide from Right -->
+    <nav id="mainNav" class="fixed top-0 right-0 h-full w-64 bg-brand-lavender transform translate-x-full transition-transform duration-300 ease-in-out z-40 md:hidden">
+        <ul class="flex flex-col gap-4 text-lg p-8 pt-32">
+            <li><a href="index.html" class="navLink">Home</a></li>
+            <li><a href="products.html" class="navLink">Products</a></li>
+            <li><a href="order.html" class="navLink">Order</a></li>
+            <li><a href="profile.html" class="navLink active">Profile</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        
+        
+        <!-- Profile Sections -->
+        <section class="relative py-20 px-4 bg-linear-to-b from-brand-off-white via-white to-gray-100">
+            <div class="container mx-auto max-w-5xl space-y-12">
+                <div class="text-center max-w-3xl mx-auto">
+                    <p class="uppercase tracking-[0.3em] text-brand-slate text-xs font-semibold mb-4">Streetform Profiles</p>
+                    <h2 class="text-4xl md:text-5xl font-bold text-brand-dark mb-4">Dial In Your Ride Profile</h2>
+                    <p class="text-gray-700">Keep your experience level and style up to date so we can tailor builds, coaching, and community drops just for you.</p>
+                </div>
+
+                <!-- Create Profile -->
+                <div id="createProfileSection" class="visible bg-white rounded-2xl shadow-lg p-8 border-t-4 border-brand-lavender max-w-2xl mx-auto">
+                    <div class="mb-8 text-center md:text-left">
+                        <p class="uppercase tracking-widest text-brand-slate text-sm font-semibold mb-2">Create Profile</p>
+                        <h3 class="text-3xl font-bold text-brand-dark mb-3">Tell Us About Your Skate Life</h3>
+                    </div>
+                    <form id="createProfileForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="md:col-span-2">
+                            <label for="fullName" class="block text-sm font-semibold text-brand-dark mb-2">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required class="w-full rounded-lg border border-brand-slate/60 bg-brand-off-white px-4 py-3 text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-lavender" placeholder="Alex Morgan" />
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-brand-dark mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full rounded-lg border border-brand-slate/60 bg-brand-off-white px-4 py-3 text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-lavender" placeholder="you@example.com" />
+                        </div>
+                        <div>
+                            <label for="experience" class="block text-sm font-semibold text-brand-dark mb-2">Experience Level</label>
+                            <select id="experience" name="experience" class="w-full rounded-lg border border-brand-slate/60 bg-brand-off-white px-4 py-3 text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                                <option value="Pro">Pro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="style" class="block text-sm font-semibold text-brand-dark mb-2">Preferred Style</label>
+                            <select id="style" name="style" class="w-full rounded-lg border border-brand-slate/60 bg-brand-off-white px-4 py-3 text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-lavender">
+                                <option value="Street">Street</option>
+                                <option value="Park">Park</option>
+                                <option value="Vert">Vert</option>
+                                <option value="Cruising">Cruising</option>
+                                <option value="Downhill">Downhill</option>
+                                <option value="Bowl">Bowl</option>
+                            </select>
+                        </div>
+                        <div class="col-span-1 md:col-span-2 flex justify-center pt-5">
+                            <button type="submit" class="inline-flex items-center gap-2 bg-brand-lavender hover:bg-brand-light-blue text-white font-bold px-8 py-3 rounded-lg transition-colors duration-300">
+                                <span>Save Profile</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Existing Profile -->
+                <div id="existingProfileSection" class="hidden bg-white rounded-2xl shadow-lg p-8 space-y-8 border-t-4 border-brand-dark max-w-2xl mx-auto">
+                    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                        <div>
+                            <p class="uppercase tracking-widest text-brand-slate text-sm font-semibold mb-1">Existing Profile</p>
+                            <h3 class="text-3xl font-bold text-brand-dark">Welcome back, skater!</h3>
+                            <p class="text-gray-700">Here's what we have on file. Update anytime to keep your recommendations dialed in.</p>
+                        </div>
+                        <span class="inline-flex items-center justify-center rounded-full bg-brand-off-white px-4 py-2 text-brand-dark font-semibold">Profile Active</span>
+                    </div>
+
+                    <div id="profileDetails" class="grid gap-6 md:grid-cols-2">
+                        <p class="text-gray-700">We’ll display your saved profile here once it’s created.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 justify-end">
+                        <button type="button" id="editProfileBtn" class="px-6 py-3 rounded-lg border border-brand-lavender text-brand-dark font-semibold hover:bg-brand-off-white transition-colors duration-300">
+                            Edit Profile
+                        </button>
+                        <button type="button" id="clearProfileBtn" class="px-6 py-3 rounded-lg bg-brand-dark text-brand-off-white font-semibold hover:bg-black transition-colors duration-300">
+                            Remove Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer></footer>
+    
+    <script src="./js/scripts.js"></script>
+    <script type="module">
+        import { buildFooter } from './modules/footer.mjs';
+        buildFooter();
+    </script>
+    <script type="module" src="./js/profile.js"></script>
+</body>
+</html>
